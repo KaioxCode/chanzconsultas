@@ -1,13 +1,13 @@
 
-import { saveLog } from "../services/log.service.js";
+import { saveLog } from "../services/log.service.js"
 
-export default async function requestLogger(req,res,next){
+export default function requestLogger(req,res,next){
 
-  const start = Date.now();
+  const start=Date.now()
 
-  res.on("finish", ()=>{
+  res.on("finish",()=>{
 
-    const time = Date.now() - start;
+    const time=Date.now()-start
 
     saveLog({
       route:req.originalUrl,
@@ -16,9 +16,9 @@ export default async function requestLogger(req,res,next){
       ip:req.ip,
       responseTime:time,
       createdAt:new Date().toISOString()
-    });
+    })
 
-  });
+  })
 
-  next();
+  next()
 }

@@ -1,33 +1,32 @@
 
-import { readJSON, writeJSON } from "./file.util.js";
-import { v4 as uuid } from "uuid";
-import path from "path";
+import { readJSON, writeJSON } from "./file.util.js"
+import { v4 as uuid } from "uuid"
+import path from "path"
 
-const base = "storage";
+const base="storage"
 
-export async function saveStorage({type,query,result,client}){
+export async function saveStorage({type,query,result}){
 
-  const file = path.join(base, type + ".json");
+  const file=path.join(base,type+".json")
 
-  const data = readJSON(file);
+  const data=readJSON(file)
 
   data.push({
     id:uuid(),
     type,
     query,
     result,
-    client,
     createdAt:new Date().toISOString()
-  });
+  })
 
-  writeJSON(file,data);
+  writeJSON(file,data)
 
 }
 
 export function getStorage(type){
 
-  const file = path.join(base,type + ".json");
+  const file=path.join(base,type+".json")
 
-  return readJSON(file);
+  return readJSON(file)
 
 }

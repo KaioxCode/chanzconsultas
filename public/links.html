@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chanz Store | Links</title>
+  <link rel="icon" href="logo.png" />
+  <style>
+    :root{
+      --bg:#07070b;
+      --bg2:#0c0f18;
+      --panel:rgba(17,19,26,.82);
+      --panel-2:rgba(20,24,39,.88);
+      --line:rgba(255,255,255,.08);
+      --text:#f5f7ff;
+      --muted:#a8aec2;
+      --primary:#7b4dff;
+      --primary2:#a67dff;
+      --glow:rgba(123,77,255,.38);
+      --shadow:0 20px 60px rgba(0,0,0,.38);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      min-height:100vh;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, rgba(123,77,255,.20), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(123,77,255,.12), transparent 24%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+      overflow-x:hidden;
+    }
+    .bg-grid{
+      position:fixed; inset:0; pointer-events:none; opacity:.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,.5));
+    }
+    .wrap{
+      width:min(1120px, calc(100% - 26px));
+      margin:0 auto;
+      padding:34px 0 120px;
+      position:relative;
+      z-index:1;
+    }
+    .hero{
+      position:relative;
+      text-align:center;
+      padding:22px 12px 28px;
+      border:1px solid var(--line);
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -20% -50% -20%;
+      height:220px;
+      background:radial-gradient(circle, rgba(123,77,255,.18), transparent 60%);
+      filter:blur(10px);
+    }
+    .logo{
+      width:min(220px, 58vw);
+      display:block;
+      margin:0 auto 18px;
+      filter:drop-shadow(0 14px 38px var(--glow));
+      position:relative;
+      z-index:1;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(2rem, 5vw, 3.6rem);
+      letter-spacing:.02em;
+      position:relative;
+      z-index:1;
+    }
+    .subtitle{
+      margin:12px auto 0;
+      max-width:760px;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:1rem;
+      position:relative;
+      z-index:1;
+    }
+    .badge-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:18px;
+      position:relative;
+      z-index:1;
+    }
+    .badge{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(123,77,255,.3);
+      background:rgba(123,77,255,.10);
+      color:#e8ddff;
+      font-size:.9rem;
+    }
+
+    .section-title{
+      margin:26px 0 14px;
+      font-size:1.15rem;
+      color:#e9e1ff;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+    }
+    .card{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-height:98px;
+      text-decoration:none;
+      color:var(--text);
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(123,77,255,.48);
+      background:linear-gradient(180deg, rgba(123,77,255,.12), rgba(255,255,255,.03));
+      box-shadow:0 24px 72px rgba(0,0,0,.45);
+    }
+    .icon{
+      width:58px; height:58px; min-width:58px;
+      display:grid; place-items:center;
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(123,77,255,.22), rgba(123,77,255,.08));
+      border:1px solid rgba(123,77,255,.25);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .icon svg{width:28px;height:28px;display:block}
+    .card h3{
+      margin:0 0 6px;
+      font-size:1.02rem;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:.92rem;
+    }
+
+    .note{
+      margin-top:18px;
+      color:var(--muted);
+      text-align:center;
+      line-height:1.6;
+      font-size:.92rem;
+    }
+
+    .music-toggle{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:1002;
+      border:none;
+      border-radius:999px;
+      padding:14px 18px;
+      background:linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#fff;
+      font-weight:800;
+      letter-spacing:.01em;
+      cursor:pointer;
+      box-shadow:0 18px 42px rgba(123,77,255,.38);
+    }
+    .music-popup{
+      position:fixed;
+      right:18px;
+      bottom:82px;
+      z-index:1001;
+      width:min(390px, calc(100vw - 20px));
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(15,17,25,.97), rgba(8,10,16,.98));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter:blur(12px);
+      opacity:0;
+      transform:translateY(12px);
+      pointer-events:none;
+      transition:.22s ease;
+    }
+    .music-popup.open{
+      opacity:1;
+      transform:none;
+      pointer-events:auto;
+    }
+    .music-head{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+      padding:14px 14px 10px;
+      border-bottom:1px solid var(--line);
+    }
+    .music-head h4{
+      margin:0;
+      font-size:1rem;
+    }
+    .small{
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.45;
+      margin-top:5px;
+    }
+    .head-actions{display:flex;gap:8px}
+    .head-btn{
+      width:36px;height:36px;border:none;border-radius:12px;cursor:pointer;
+      background:rgba(255,255,255,.06);color:#fff;font-size:1rem;
+    }
+    .music-body{padding:14px}
+    .spotify-shell{
+      overflow:hidden;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#0f121b;
+      min-height:152px;
+    }
+    #spotify-embed{width:100%; min-height:152px}
+    .controls{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .controls button, .spotify-link{
+      border:none;
+      border-radius:14px;
+      padding:12px 10px;
+      text-align:center;
+      font-weight:700;
+      cursor:pointer;
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      text-decoration:none;
+    }
+    .controls .primary{background:linear-gradient(135deg, var(--primary), var(--primary2))}
+    .tip{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.55;
+    }
+
+    @media (max-width: 640px){
+      .wrap{padding-top:20px}
+      .hero{border-radius:26px}
+      .music-popup{right:10px;bottom:74px;width:calc(100vw - 20px)}
+      .music-toggle{right:10px;bottom:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo" src="logo.png" alt="Logo Chanz Store" />
+      <h1>Chanz Store</h1>
+      <p class="subtitle">
+        Central de links oficiais da nossa operação. Acesse rapidamente a API, o painel,
+        vendas e nossos canais da comunidade em uma única página.
+      </p>
+      <div class="badge-row">
+        <span class="badge">API pública</span>
+        <span class="badge">Painel oficial</span>
+        <span class="badge">Comunidade</span>
+        <span class="badge">Acesso rápido</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Links principais</h2>
+    <section class="grid" id="linksGrid"></section>
+
+    <p class="note">
+      O player usa o embed oficial do Spotify. O controle externo de volume e a seleção realmente aleatória
+      de uma faixa da playlist dependem de permissões e recursos que o embed público do Spotify não expõe diretamente.
+    </p>
+  </main>
+
+  <button class="music-toggle" id="musicToggle">♫ Música</button>
+
+  <aside class="music-popup" id="musicPopup">
+    <div class="music-head">
+      <div>
+        <h4>Spotify</h4>
+        <div class="small">Playlist conectada à Chanz Store</div>
+      </div>
+      <div class="head-actions">
+        <button class="head-btn" id="minBtn" title="Minimizar">—</button>
+        <button class="head-btn" id="closeBtn" title="Fechar">✕</button>
+      </div>
+    </div>
+    <div class="music-body">
+      <div class="spotify-shell">
+        <div id="spotify-embed"></div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="playBtn">Play</button>
+        <button id="pauseBtn">Pause</button>
+        <a class="spotify-link" id="openSpotifyBtn" href="#" target="_blank" rel="noopener noreferrer">Abrir</a>
+      </div>
+
+      <div class="tip" id="statusText">
+        Clique em Play para iniciar. O Spotify pode exigir interação do usuário no navegador.
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script>
+    const links = [
+      {
+        name: "API ChanzConsultas",
+        desc: "API pública de consultas.",
+        url: "https://chanzconsultas.onrender.com/",
+        icon: "api"
+      },
+      {
+        name: "Painel Oficial",
+        desc: "Site oficial do painel de consultas.",
+        url: "https://chanzapi.base44.app/",
+        icon: "panel"
+      },
+      {
+        name: "Site de Vendas",
+        desc: "Atualize este link para a URL final da loja.",
+        url: "https://chanzseven.erbystore.com/",
+        icon: "shop"
+      },
+      {
+        name: "Discord",
+        desc: "Comunidade e suporte.",
+        url: "https://dc.gg/chanzseven",
+        icon: "discord"
+      },
+      {
+        name: "Telegram",
+        desc: "Canal e contato rápido.",
+        url: "https://t.me/chanzseven",
+        icon: "telegram"
+      },
+      {
+        name: "TikTok",
+        desc: "Conteúdo e novidades da marca.",
+        url: "https://www.tiktok.com/chanzsevenstore",
+        icon: "tiktok"
+      }
+    ];
+
+    const icons = {
+      api: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3"/><path d="M16 9l3 3-3 3"/><path d="M13 5l-2 14"/></svg>',
+      panel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
+      shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V7a6 6 0 0 1 12 0v3"/><path d="M4 10h16l-1 10H5L4 10Z"/></svg>',
+      discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.54 5.23a16.7 16.7 0 0 0-4.13-1.27l-.2.41a15.4 15.4 0 0 1 3.96 1.25A13.8 13.8 0 0 0 12 3.75a13.8 13.8 0 0 0-7.17 1.87 15.4 15.4 0 0 1 3.96-1.25l-.2-.41a16.7 16.7 0 0 0-4.13 1.27C1.86 9.08 1.16 12.82 1.5 16.5a16.9 16.9 0 0 0 5.06 2.56l1.1-1.76c-.6-.23-1.18-.51-1.73-.84.15-.11.29-.23.43-.35 3.34 1.56 6.96 1.56 10.27 0 .14.12.28.24.43.35-.55.33-1.13.61-1.73.84l1.1 1.76a16.9 16.9 0 0 0 5.06-2.56c.4-4.26-.7-7.97-2.95-11.27ZM9.12 14.2c-.98 0-1.78-.9-1.78-2s.79-2 1.78-2c1 0 1.8.9 1.78 2 0 1.1-.79 2-1.78 2Zm5.76 0c-.98 0-1.78-.9-1.78-2s.79-2 1.78-2c1 0 1.8.9 1.78 2 0 1.1-.79 2-1.78 2Z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m21.94 4.67-3.17 14.95c-.24 1.05-.87 1.31-1.76.82l-4.87-3.59-2.35 2.27c-.26.26-.48.48-.98.48l.35-5 9.1-8.22c.4-.35-.09-.55-.62-.2L6.37 13.26 1.56 11.75c-1.04-.33-1.06-1.04.22-1.55L20.6 2.95c.87-.32 1.64.2 1.34 1.72Z"/></svg>',
+      tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.77 3c.3 2.1 1.54 3.55 3.54 3.8v2.75a6.7 6.7 0 0 1-3.5-1.16v6.08a5.47 5.47 0 1 1-5.47-5.47c.3 0 .58.02.86.07v2.83a2.7 2.7 0 0 0-.86-.14 2.71 2.71 0 1 0 2.71 2.71V3h2.72Z"/></svg>'
+    };
+
+    const grid = document.getElementById("linksGrid");
+    grid.innerHTML = links.map(item => `
+      <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+        <div class="icon">${icons[item.icon] || icons.api}</div>
+        <div>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </div>
+      </a>
+    `).join("");
+
+    const musicToggle = document.getElementById("musicToggle");
+    const musicPopup = document.getElementById("musicPopup");
+    const closeBtn = document.getElementById("closeBtn");
+    const minBtn = document.getElementById("minBtn");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const openSpotifyBtn = document.getElementById("openSpotifyBtn");
+    const statusText = document.getElementById("statusText");
+
+    let controller = null;
+    const playlistUri = "spotify:playlist:5aHjGrbK1xNoLpWoBFDuSh";
+    const playlistUrl = "https://open.spotify.com/playlist/5aHjGrbK1xNoLpWoBFDuSh?si=d8f58ba0121b42a0";
+    openSpotifyBtn.href = playlistUrl;
+
+    function togglePopup(force) {
+      const shouldOpen = typeof force === "boolean" ? force : !musicPopup.classList.contains("open");
+      musicPopup.classList.toggle("open", shouldOpen);
+    }
+
+    musicToggle.addEventListener("click", () => togglePopup());
+    closeBtn.addEventListener("click", () => togglePopup(false));
+    minBtn.addEventListener("click", () => togglePopup(false));
+
+    playBtn.addEventListener("click", () => {
+      togglePopup(true);
+      if (controller && typeof controller.resume === "function") {
+        controller.resume();
+        statusText.textContent = "Tentando reproduzir a playlist.";
+      }
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (controller && typeof controller.pause === "function") {
+        controller.pause();
+        statusText.textContent = "Pausado.";
+      }
+    });
+
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      const element = document.getElementById("spotify-embed");
+      const options = {
+        uri: playlistUri,
+        width: "100%",
+        height: 152
+      };
+
+      IFrameAPI.createController(element, options, (EmbedController) => {
+        controller = EmbedController;
+        statusText.textContent = "Player carregado. O Spotify pode exigir seu clique para iniciar.";
+
+        if (typeof EmbedController.addListener === "function") {
+          EmbedController.addListener("ready", () => {
+            statusText.textContent = "Playlist pronta.";
+          });
+
+          EmbedController.addListener("playback_update", (event) => {
+            const paused = event?.data?.isPaused;
+            statusText.textContent = paused ? "Pausado." : "Reproduzindo playlist.";
+          });
+        }
+      });
+    };
+  </script>
+</body>
+</html>

@@ -5,55 +5,25 @@
 <meta charset="UTF-8">
 <title>ChanzAPI Docs</title>
 <style>
-body{font-family:Arial;background:#0b0b12;color:white;padding:40px}
+body{background:#0b0b12;color:white;font-family:Arial;padding:40px}
 h1{color:#9a6bff}
-code{background:#1b1b2a;padding:4px 8px;border-radius:6px}
 </style>
 </head>
 <body>
 
 <h1>ChanzAPI</h1>
 
-<p>API de consultas.</p>
+<p>Consulta direta:</p>
 
-<h2>Health</h2>
+<code>/consulta/:tipo/:valor</code>
 
-<code>GET /health</code>
+<p>Exemplo:</p>
 
-<h2>Consulta</h2>
+<code>/consulta/cpf/12345678900</code>
 
-<code>GET /consulta/:tipo/:valor</code>
+<p>Painel admin:</p>
 
-<p>Header obrigatório:</p>
-
-<code>x-api-key: SUA_CHAVE</code>
-
-<h3>Tipos</h3>
-
-<ul>
-<li>cpf</li>
-<li>cnpj</li>
-<li>telefone</li>
-<li>email</li>
-<li>placa</li>
-<li>chassi</li>
-<li>cep</li>
-<li>ip</li>
-<li>renavam</li>
-<li>motor</li>
-<li>nome</li>
-</ul>
-
-<h2>Admin</h2>
-
-<code>POST /admin/login</code>
-
-<pre>
-{
-"user":"admin",
-"password":"0101"
-}
-</pre>
+<a href="/admin.html">Abrir Admin</a>
 
 </body>
 </html>

@@ -1,26 +1,18 @@
 
-import jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken"
 
 export default function adminAuth(req,res,next){
 
-  const auth = req.headers.authorization;
+  const auth=req.headers.authorization
+  if(!auth) return res.status(401).json({error:"no token"})
 
-  if(!auth) return res.status(401).json({error:"No token"});
-
-  const token = auth.split(" ")[1];
+  const token=auth.split(" ")[1]
 
   try{
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    req.admin = decoded;
-
-    next();
-
+    const decoded=jwt.verify(token,process.env.JWT_SECRET)
+    req.admin=decoded
+    next()
   }catch{
-
-    res.status(401).json({error:"Invalid token"});
-
+    res.status(401).json({error:"invalid token"})
   }
-
 }
