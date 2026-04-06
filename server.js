@@ -7,7 +7,7 @@ import { fileURLToPath } from "url"
 import consultaRoutes from "./src/routes/consulta.routes.js"
 import adminRoutes from "./src/routes/admin.routes.js"
 import requestLogger from "./src/middlewares/requestLogger.js"
-import chanzlinks from "./public/links.html"
+
 
 dotenv.config()
 
@@ -26,7 +26,10 @@ app.get("/health",(req,res)=>{
 
 app.use("/",consultaRoutes)
 app.use("/admin",adminRoutes)
-app.use("/chanz",chanzlinks)
+
+app.get("/links", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "links.html"));
+});
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT,()=>console.log("ChanzAPI running "+PORT))
